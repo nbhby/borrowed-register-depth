@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  MATHLIB_NO_CACHE_ON_UPDATE: "1"
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,7 +19,12 @@ jobs:
       - run: python3 scripts/check-lean-sources.py
       - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
         with:
-          build: true
+          auto-config: false
+          build: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - run: lake exe cache get Mathlib.Data.ZMod.Basic Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.Tactic.Linarith Mathlib.Data.Matrix.Basic Mathlib.Tactic.Abel Mathlib.Data.Nat.Factorization.Basic Mathlib.RingTheory.Coprime.Basic Mathlib.Tactic.FinCases Mathlib.LinearAlgebra.CrossProduct Mathlib.LinearAlgebra.Matrix.ToLin
+      - run: lake build
   comparator:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -28,7 +35,10 @@ jobs:
       - run: python3 scripts/check-lean-sources.py
       - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
         with:
+          auto-config: false
           build: false
+          use-mathlib-cache: false
+          use-github-cache: false
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq bubblewrap

@@ -57,5 +57,5 @@ config["external_kernels"] = {
 pathlib.Path(destination).write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 PY
 
-lake exe cache get
+lake exe cache get Mathlib.Data.ZMod.Basic Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.Tactic.Linarith Mathlib.Data.Matrix.Basic Mathlib.Tactic.Abel Mathlib.Data.Nat.Factorization.Basic Mathlib.RingTheory.Coprime.Basic Mathlib.Tactic.FinCases Mathlib.LinearAlgebra.CrossProduct Mathlib.LinearAlgebra.Matrix.ToLin
 lake comparator --config "$config"
