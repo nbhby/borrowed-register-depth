@@ -1,0 +1,1 @@
+The two scripts in scripts/ are copied without modification from PalomarTemplate, commit 40509cb5b9a2721d6b662ad4f44dcb59e1b7d3b6, under Apache-2.0. See PalomarTemplate-LICENSE.txt and https://github.com/PalomarRegistry/PalomarTemplate/tree/40509cb5b9a2721d6b662ad4f44dcb59e1b7d3b6. The draft root license is Apache-2.0; the user approved this license for the Lean package only.

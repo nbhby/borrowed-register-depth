@@ -1,0 +1,130 @@
+# Local draft for author confirmation; not submitted.
+version: v0.4
+project:
+  name: The exact cost of returning a borrowed register
+  description: In a unital ring a nonzero target of least admissible product length t takes exactly
+    2t+2 calls in an intertwining read and write protocol that restores a borrowed register. For
+    an explicit identity transfer on two-component columns the minimum is six over the integers
+    and four over the rationals and modulo every n greater than one.
+  authors:
+  - Bo Zhou
+  responsible_maintainers:
+  - Bo Zhou
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.RA
+  - math.NT
+  msc2020:
+  - 15B36
+  - 15A24
+sources:
+- title: The exact cost of returning a borrowed register
+  type: original-proof
+  relationship: other
+  id: sha256:7a1bb9e87e1ba48f8fb55fdf2a21d2e0e846e654e80169684ed32d48d197b929
+  location: 23 December 2026, accompanying pdfLaTeX source main.tex
+  note: The independently developed manuscript and formal proof were prepared together;
+    this repository is intended as the first public presentation. No public paper identifier yet.
+    This designation is not a claim of priority for integral conjugacy obstructions.
+- title: Conjugacy of Integral Matrices over Algebraic Extensions
+  authors:
+  - Afandi, Rebecca
+  id: https://arxiv.org/abs/2109.02130
+  relationship: background
+  type: paper
+- title: Reversible Logic Synthesis with Minimal Usage of Ancilla Bits
+  authors:
+  - Xu, Siyao
+  id: https://arxiv.org/abs/1506.03777
+  relationship: background
+  type: paper
+- title: Efficient Synthesis of Linear Reversible Circuits
+  authors:
+  - Patel, K. N.
+  - Markov, I. L.
+  - Hayes, J. P.
+  id: https://arxiv.org/abs/quant-ph/0302002
+  relationship: background
+  type: paper
+- title: Arithmetic tensor geometry
+  id: https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md
+  relationship: background
+  type: paper
+  note: Motivation for arithmetic restrictions and operational prices; no theorem of that work is an assumption of these two formal results.
+related_formalizations:
+- id: sha256:a8bc1d7106615d858f810e636510ee15d65794b2e24cd18f91984c5d3f7f7891
+  relationship: builds-on
+  note: Prior internal proof development, including the earlier source modules. This package extracts
+    the relevant proofs into Solution.lean.
+status:
+  scope: The general theorem assumes existence and minimality of a factor count and a nonzero target.
+    Word records all sequential choices of admissible coefficients by their transfer coefficients.
+    The matrix result quantifies over all initial input, borrowed and output vectors. The empty
+    word covers the zero case separately.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+  main_results:
+  - declaration: ReturnDepth.exact_depth
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: ReturnDepth.six_vs_four
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family (Astra, predominant research contributor)
+    framework: Multi-agent ChatGPT research and Codex-assisted local proof extraction
+    tool_setup: AI-assisted mathematical development, Lean 4, Mathlib, Python, Lake Comparator and
+      pdfLaTeX.
+    prompting_notes: Select a narrow theorem, retain its operational hypotheses, give a proof and
+      audit it against the manuscript.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local Windows workstation and remote model inference
+  spend_usd: not tracked
+  notes: Bo Zhou initiated and directed the broader research and coordinated the exploration.
+    Astra agents contributed substantially to the formulation, derivations, examples, formalization,
+    literature searches and writing. The review reported here is AI-led and machine-checked;
+    no independent full human proof review is claimed. Full historical model attribution is unavailable.
+fidelity:
+  divergences: The general theorem assumes existence and minimality of a factor count and a nonzero
+    target. Word records all sequential choices of admissible coefficients by their transfer coefficients.
+    The matrix result quantifies over all initial input, borrowed and output vectors. The empty
+    word covers the zero case separately.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Independent Astra AI agents on earlier drafts
+  - Codex on this extraction
+  notes: Earlier review addressed the underlying notes. The standalone extraction was locally checked
+    against the selected declarations. No human author verification or journal review is represented.
+alignment:
+  statements:
+  - source: Section 1, Theorem 1, nonzero case
+    lean: ReturnDepth.exact_depth
+    module: Solution
+    status: proved
+  - source: Section 2, Proposition 2, including arbitrary columns
+    lean: ReturnDepth.six_vs_four
+    module: Solution
+    status: proved
+acknowledgements: Lean, Mathlib and the PalomarTemplate project. Upstream software retains its own
+  licences.
